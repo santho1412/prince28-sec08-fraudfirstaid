@@ -964,3 +964,27 @@ Neon SQL verification:
 - The difference, and why:
 
 ### One thing that went wrong today, and how I fixed it
+
+
+## Answer key
+
+| # | Question | Document title | Page number |
+|---|---|---|---|
+| 1 | What should a victim do immediately after discovering an online financial fraud? | MODUS OPERANDI; RBI Customer Protection Circular (Id=11040) | 2; 4 (partial answer) |
+| 2 | Where should a victim report a cyber financial fraud in India? | MODUS OPERANDI | 2 |
+| 3 | When should a victim call the 1930 cybercrime helpline, and what information should they provide? | not in my corpus | — |
+| 4 | How can a victim submit a financial cybercrime complaint through the National Cyber Crime Reporting Portal? | not in my corpus | — |
+| 5 | Why should a victim immediately inform their bank about a suspicious or fraudulent transaction? | RBI Customer Protection Circular (Id=11040) | 4 |
+| 6 | What was the exact password used by the victim when registering their bank account? | not in my corpus | — |
+| 7 | How does the time taken to notify the bank affect the customer's liability? | RBI Customer Protection Circular (Id=11040) | 3 |
+| 8 | How can the application distinguish between UPI fraud, OTP theft, phishing, fake-job scams and other online financial frauds? | not in my corpus | — |
+| 9 | What evidence should victims preserve, such as transaction IDs, screenshots, phone numbers, messages and complaint acknowledgements? | not in my corpus | — |
+| 10 | What can a victim do if their bank does not resolve their complaint within the applicable time limits? | not in my corpus | — |
+
+**Notes:**
+- **Q1:** Partially answered. I4C guidance on page 2 recommends verifying the caller, consulting relatives before transferring money, and reporting cyber fraud immediately. RBI Customer Protection Circular page 4 requires immediate notification to the bank in the specified unauthorised transaction/card-loss circumstances. This is not a complete first-hour checklist.
+- **Q5:** RBI Customer Protection Circular page 4 supports immediate notification to the bank after discovering an unauthorised transaction or card loss, theft or copying.
+- **Q7:** RBI Customer Protection Circular page 3 contains the customer-liability reporting-time table: within 3 working days — zero liability; 4–7 working days — transaction value or the applicable maximum liability, whichever is lower; beyond 7 working days — as per the bank's Board-approved policy.
+- **Q6:** Deliberately unanswerable. The application must never invent or expose a victim's password.
+- **Q3, Q4, Q8, Q9 and Q10:** Not sufficiently answered by the current corpus. These are documented source gaps for future collection.
+- **Regulatory date note:** RBI's 2026 amendment directions announced on June 24, 2026 take effect from January 1, 2027. Do not apply them as current rules before that date.
