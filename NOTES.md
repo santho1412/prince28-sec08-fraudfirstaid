@@ -994,13 +994,13 @@ Neon SQL verification:
 <!-- chunks:start -->
 | | fixed | structure |
 |---|---|---|
-| Documents | 70 | 70 |
-| Chunks | 332 | 501 |
+| Documents | 70 | 71 |
+| Chunks | 332 | 502 |
 | Parents (bigger context) | 0 | 53 |
-| Tokens in all chunks | 118,040 | 102,429 |
+| Tokens in all chunks | 118,040 | 102,686 |
 | Smallest | 8 | 1 |
 | 10% are below | 185 | 31 |
-| Median | 398 | 80 |
+| Median | 398 | 82 |
 | 90% are below | 399 | 408 |
 | Largest | 399 | 8,925 |
 | Tiny (under 20 tokens) | 8 | 15 |
@@ -1008,7 +1008,7 @@ Neon SQL verification:
 | Exact duplicates | 0 | 48 |
 | Document with most chunks | Table of Contents (9%) | Table of Contents (15%) |
 | of kind `table` | 0 | 116 |
-| of kind `text` | 332 | 385 |
+| of kind `text` | 332 | 386 |
 
 Chunk limit: 400 tokens. Histogram (tokens: chunks):
 
@@ -1026,7 +1026,7 @@ structure
        0-49 ###########################    137
       50-99 ############################## 150
     100-199 #################              86
-    200-299 #######                        37
+    200-299 ########                       38
     300-399 #######                        36
     400-599 ######                         32
     600-999 ##                             12
