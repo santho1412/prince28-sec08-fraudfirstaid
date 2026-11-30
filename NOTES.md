@@ -988,3 +988,78 @@ Neon SQL verification:
 - **Q6:** Deliberately unanswerable. The application must never invent or expose a victim's password.
 - **Q3, Q4, Q8, Q9 and Q10:** Not sufficiently answered by the current corpus. These are documented source gaps for future collection.
 - **Regulatory date note:** RBI's 2026 amendment directions announced on June 24, 2026 take effect from January 1, 2027. Do not apply them as current rules before that date.
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 70 | 70 |
+| Chunks | 332 | 501 |
+| Parents (bigger context) | 0 | 53 |
+| Tokens in all chunks | 118,040 | 102,429 |
+| Smallest | 8 | 1 |
+| 10% are below | 185 | 31 |
+| Median | 398 | 80 |
+| 90% are below | 399 | 408 |
+| Largest | 399 | 8,925 |
+| Tiny (under 20 tokens) | 8 | 15 |
+| Over the limit | 0 | 55 |
+| Exact duplicates | 0 | 48 |
+| Document with most chunks | Table of Contents (9%) | Table of Contents (15%) |
+| of kind `table` | 0 | 116 |
+| of kind `text` | 332 | 385 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49 #                              8
+      50-99 #                              9
+    100-199 ##                             19
+    200-299 ##                             16
+    300-399 ############################## 280
+    400-599                                0
+    600-999                                0
+      1000+                                0
+structure
+       0-49 ###########################    137
+      50-99 ############################## 150
+    100-199 #################              86
+    200-299 #######                        37
+    300-399 #######                        36
+    400-599 ######                         32
+    600-999 ##                             12
+      1000+ ##                             11
+```
+<!-- chunks:end -->
+
+
+### D11 · My decision
+
+Spot checks (5 per strategy, seed 11).
+
+| # | Strategy | Document, page | Tokens | Makes sense alone? | Problem |
+|---|---|---|---:|---|---|
+| 1 | structure | Embassy advisory, page 1 | 44 | Mostly | Limited context |
+| 2 | structure | Army personnel advisory, page 2 | 91 | Yes | None major |
+| 3 | structure | RBI Integrated Ombudsman Scheme 2026, page 1 | 129 | Yes | None major |
+| 4 | structure | RBI Integrated Ombudsman Scheme 2026, page 4 | 171 | Yes | Needs heading context |
+| 5 | structure | RBI Integrated Ombudsman Scheme 2026, page 19 | 83 | Yes | None major |
+| 6 | fixed | Eavesdropping attack, page 1 | 399 | Mostly | Disclaimer and explanation together |
+| 7 | fixed | Citizens advisory, page 1 | 398 | No | Ends mid-word/sentence |
+| 8 | fixed | T-397, page 10 | 399 | No | Table content fragmented |
+| 9 | fixed | RBI Integrated Ombudsman Scheme 2026, page 11 | 399 | Mostly | Cut at the end |
+| 10 | fixed | RBI Integrated Ombudsman Scheme 2026, page 22 | 399 | Mostly | Incomplete form content |
+
+- Question 1: "What should a person do in the first hour after a UPI fraud?"
+  - Relevant structure chunks: 7 (page 2, 5913 tokens) and 260 (page 2, 41 tokens).
+  - Relevant fixed chunks: 567 and 568 (page 2, 398 tokens each).
+  - I would rather show the model fixed chunks 567 and 568 because they contain focused reporting guidance and follow-up actions.
+
+- I chose the structure strategy for general document organization, but fixed chunks performed better for this particular question.
+- Chunk size: 400 tokens, because fixed chunks have a median of 398 tokens and no chunks over the 400-token limit.
+
+### One thing that went wrong today, and how I fixed it
+
+Windows console encoding caused a UnicodeEncodeError during spot checks. I reran the command successfully. The Answer key page was unavailable because it was not in the current corpus.
