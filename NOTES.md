@@ -1105,3 +1105,10 @@ Rank of the first right chunk for every question (- = not in the top 20):
 **Lowest best score among answerable questions:** 0.763 (Q1) for the selected model.
 
 **Issue encountered:** Gemini returned HTTP 429 quota errors during the 256-dimensional embedding run. Previously completed embeddings were cached, and rerunning after quota became available completed the comparison.
+
+### Embedding cache-hit verification
+
+```text
+gemini-embedding-2 (768 numbers), strategy structure: 454 chunk texts, 454 in the cache, 0 to embed
+embedded=0 tokens=0 requests=0 seconds=3 new_vectors_mb=0.0
+```
