@@ -995,20 +995,21 @@ Neon SQL verification:
 | | fixed | structure |
 |---|---|---|
 | Documents | 70 | 71 |
-| Chunks | 332 | 502 |
-| Parents (bigger context) | 0 | 53 |
-| Tokens in all chunks | 118,040 | 102,686 |
+| Chunks | 332 | 563 |
+| Parents (bigger context) | 0 | 74 |
+| Tokens in all chunks | 118,040 | 103,257 |
 | Smallest | 8 | 1 |
 | 10% are below | 185 | 31 |
-| Median | 398 | 82 |
-| 90% are below | 399 | 408 |
+| Median | 398 | 91 |
+| 90% are below | 399 | 259 |
 | Largest | 399 | 8,925 |
 | Tiny (under 20 tokens) | 8 | 15 |
-| Over the limit | 0 | 55 |
-| Exact duplicates | 0 | 48 |
+| Over the limit | 0 | 39 |
+| Exact duplicates | 0 | 53 |
 | Document with most chunks | Table of Contents (9%) | Table of Contents (15%) |
-| of kind `table` | 0 | 116 |
-| of kind `text` | 332 | 386 |
+| of kind `list` | 0 | 3 |
+| of kind `table` | 0 | 143 |
+| of kind `text` | 332 | 417 |
 
 Chunk limit: 400 tokens. Histogram (tokens: chunks):
 
@@ -1023,14 +1024,14 @@ fixed
     600-999                                0
       1000+                                0
 structure
-       0-49 ###########################    137
-      50-99 ############################## 150
-    100-199 #################              86
-    200-299 ########                       38
-    300-399 #######                        36
-    400-599 ######                         32
-    600-999 ##                             12
-      1000+ ##                             11
+       0-49 ############################   146
+      50-99 ############################## 154
+    100-199 ######################         115
+    200-299 ####################           104
+    300-399 #                              5
+    400-599 ####                           20
+    600-999 ##                             9
+      1000+ ##                             10
 ```
 <!-- chunks:end -->
 
@@ -1121,3 +1122,56 @@ This threshold separates the earlier test set, but requires re-evaluation agains
 Tamil retrieval did not reach the top 5, even after revising the Tamil query and comparing both embedding models. I kept Embedding 2 because it performed better overall and identified Tamil-to-English query translation as the next experiment.
 
 **Cosine similarity experiment:** Compared "fee for late payment" with "late payment fee" using FakeEmbedder. Cosine similarity = 0.8660. The phrases contain the same words in a different order, but their generated vectors were not identical.
+
+## Day 11 — Stretch tasks (completed)
+
+### 1. Third chunk size experiment
+
+Tested structure chunking with a 250-token limit:
+
+- Total chunks: 563
+- Median chunk size: 91 tokens
+- Chunks over the 400-token limit: 39
+
+Compared with the 400-token experiment, the median increased from 80 to 91 tokens, while the number of chunks over 400 decreased from 55 to 39.
+
+Restored the structure chunking configuration to 400 tokens:
+
+- Total chunks after restoration: 502
+
+**Decision:** Keep the 400-token limit for the next embedding stage.
+
+### 2. Worst document and corpus decision
+
+The release notes contribute approximately 44% of the corpus chunks, making them a significant part of the corpus.
+
+**Decision:** Keep release notes in the corpus because they may help answer project- and version-specific questions. However, retrieval should prioritize authoritative sources such as RBI, CERT-In, I4C and other relevant cyber-safety guidance.
+
+### 3. Table header preservation check
+
+Inspected a sample of 100 randomly selected fixed-strategy chunks.
+
+Examples where table headers and data were preserved together:
+- Chunk 809
+- Chunk 821
+
+Examples where table continuation rows appeared without the original header:
+- Chunk 811
+- Chunk 813
+- Chunk 823
+
+**Conclusion:** Fixed-size chunking does not reliably preserve table headers with their corresponding rows. This can make retrieved table values difficult to interpret without additional context.
+
+### 4. Semantic chunking — design decision
+
+Semantic chunking divides content based on meaning and relationships between sentences rather than relying only on token limits or document structure.
+
+A fourth chunking strategy was not implemented during Day 11 because:
+
+- Semantic boundary detection requires sentence-level embedding information.
+- Generating additional embeddings separately can increase API cost and processing time.
+- The upcoming embedding pipeline may provide reusable embedding information for semantic-boundary experiments, avoiding duplicated embedding work where compatible.
+
+**Decision:** Defer semantic chunking implementation until the embedding stage. Evaluate it using the available embeddings rather than introducing an additional embedding pass unnecessarily.
+
+**Day 11 stretch tasks: 4/4 completed.**
