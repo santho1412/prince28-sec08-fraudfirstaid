@@ -1,4 +1,5 @@
 ﻿{"q":"What should a person do immediately after a UPI fraud, and what does the digital fraud advisory recommend?","expect":[{"doc":"Advisory%20on%20digital.pdf","page":2}]}
+{"q":"UPI மூலம் பண மோசடி நடந்தால் உடனடியாக என்ன நடவடிக்கைகள் எடுக்க வேண்டும்? இணையவழி மோசடி தொடர்பாக ஆலோசனையில் என்ன வழிமுறைகள் கூறப்பட்டுள்ளன?","expect":[{"doc":"Advisory%20on%20digital.pdf","page":2}]}
 {"q":"What does the RBI say about zero liability for unauthorised electronic banking transactions?","expect":[{"doc":"Id=11040","page":3}]}
 {"q":"What is the purpose of the National Cybercrime Reporting Portal, and what types of cybercrime can victims report?","expect":[{"doc":"cybercrime.gov.in/faq","page":1}]}
 {"q":"A customer reports an unauthorised electronic banking transaction to the bank. How does the RBI circular determine customer liability based on reporting time?","expect":[{"doc":"Id=11040","page":2},{"doc":"Id=11040","page":3}]}

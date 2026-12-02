@@ -1064,51 +1064,58 @@ Spot checks (5 per strategy, seed 11).
 
 Windows console encoding caused a UnicodeEncodeError during spot checks. I reran the command successfully. The Answer key page was unavailable because it was not in the current corpus.
 
-## D12 · Embedding models compared
+### D12 · Embedding models compared
 
 <!-- embeddings:start -->
 | Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
 |---|---|---|---|---|---|---|---|
-| gemini-embedding-001 @ 768 | 78% | 0.70 | 502 | 1.5 | 153 | 0.77 | 0.64 |
-| gemini-embedding-2 @ 768 | 100% | 0.75 | 502 | 1.5 | 175 | 0.81 | 0.69 |
-| gemini-embedding-001 @ 256 | 78% | 0.74 | 502 | 0.5 | 138 | 0.82 | 0.71 |
+| gemini-embedding-001 @ 768 | 70% | 0.64 | 502 | 1.5 | 135 | 0.77 | 0.64 |
+| gemini-embedding-2 @ 768 | 90% | 0.69 | 502 | 1.5 | 151 | 0.81 | 0.69 |
 
 Rank of the first right chunk for every question (- = not in the top 20):
 
-| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 | gemini-embedding-001 @ 256 |
-|---|---|---|---|---|
-| 1 | What should a person do immediately after a UPI fraud, and what does t | 9 | 5 | - |
-| 2 | What does the RBI say about zero liability for unauthorised electronic | 6 | 4 | 6 |
-| 3 | What is the purpose of the National Cybercrime Reporting Portal, and w | 1 | 1 | 1 |
-| 4 | A customer reports an unauthorised electronic banking transaction to t | 1 | 1 | 1 |
-| 5 | What is the correct process for escalating an unresolved bank complain | 2 | 3 | 2 |
-| 6 | How does the time taken to notify the bank affect the customer's liabi | 2 | 1 | 1 |
-| 7 | Which common online scams are described in the CERT-In advisory on pre | 1 | 1 | 1 |
-| 8 | What information and evidence does the National Cybercrime Reporting P | 1 | 1 | 1 |
-| 9 | What must a customer do before approaching the RBI Ombudsman, and what | 1 | 1 | 1 |
+| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 |
+|---|---|---|---|
+| 1 | English UPI fraud question | 9 | 5 |
+| 2 | Tamil UPI fraud question | 8 | 10 |
+| 3 | RBI zero-liability question | 6 | 4 |
+| 4 | National Cybercrime Reporting Portal | 1 | 1 |
+| 5 | Unauthorised electronic banking transaction | 1 | 1 |
+| 6 | Escalating an unresolved bank complaint | 2 | 3 |
+| 7 | Time taken to notify the bank | 2 | 1 |
+| 8 | CERT-In online scams advisory | 1 | 1 |
+| 9 | Cybercrime complaint evidence | 1 | 1 |
+| 10 | RBI Ombudsman requirements | 1 | 1 |
 <!-- embeddings:end -->
-
 
 ### D12 · Embeddings
 
-- First full run: ___ chunk texts, ___ requests, ___ min. Second run: embedded=___ requests=___ (the cache hit)
-- I chose ______ at ___ numbers because ___ (hit@5 ___ against ___ ).
-- A question both models got wrong: "___". Why (the chunk, the question, or the model?):
-- Best score of my unanswerable question 6: ___ . Lowest best score of an answerable one: ___
+- Selected model: `gemini-embedding-2` at 768 dimensions.
+- Latest expanded evaluation: 90% Hit@5 and 0.69 MRR, compared with 70% Hit@5 and 0.64 MRR for `gemini-embedding-001`.
+- English UPI question: correct result at rank 5 with Embedding 2.
+- Tamil UPI question: correct result at rank 10 with Embedding 2 and rank 8 with Embedding 001. Neither model retrieved the expected result in the top 5.
+- Second embedding run verified the cache: 454 chunk texts, 454 cached, 0 to embed.
+- Latency: 151 ms per question for Embedding 2 in the latest comparison.
+
+### Similarity threshold experiment
+
+Using the earlier 10-question evaluation:
+- Lowest answerable score: 0.763 (Q1).
+- Highest unanswerable score: 0.691 (Q6).
+- Provisional threshold: 0.72.
+- Margin: 0.072.
+
+This threshold separates the earlier test set, but requires re-evaluation against a larger dataset before production use.
+
+### Tamil multilingual retrieval experiment
+
+- Added a Tamil translation of the English UPI fraud question.
+- Initial Tamil wording retrieved the expected document at rank 7 with Embedding 2.
+- Revised Tamil wording moved the expected document to rank 10.
+- Model comparison showed rank 8 with Embedding 001 and rank 10 with Embedding 2.
+- Neither model achieved a top-5 result for the Tamil query.
+- Decision: retain Embedding 2 as the primary model and test Tamil-to-English query translation before embedding.
 
 ### One thing that went wrong today, and how I fixed it
 
-**Model decision:** Selected `gemini-embedding-2` with 768 dimensions. It achieved 100% Hit@5 and 0.75 MRR, outperforming `gemini-embedding-001 @ 768` (78%, 0.70) and `gemini-embedding-001 @ 256` (78%, 0.74). The additional latency (175 ms per question) is acceptable for the improved retrieval accuracy.
-
-**Unanswerable question Q6:** Maximum similarity score was 0.691 for the selected model.
-
-**Lowest best score among answerable questions:** 0.763 (Q1) for the selected model.
-
-**Issue encountered:** Gemini returned HTTP 429 quota errors during the 256-dimensional embedding run. Previously completed embeddings were cached, and rerunning after quota became available completed the comparison.
-
-### Embedding cache-hit verification
-
-```text
-gemini-embedding-2 (768 numbers), strategy structure: 454 chunk texts, 454 in the cache, 0 to embed
-embedded=0 tokens=0 requests=0 seconds=3 new_vectors_mb=0.0
-```
+Tamil retrieval did not reach the top 5, even after revising the Tamil query and comparing both embedding models. I kept Embedding 2 because it performed better overall and identified Tamil-to-English query translation as the next experiment.
