@@ -1119,3 +1119,5 @@ This threshold separates the earlier test set, but requires re-evaluation agains
 ### One thing that went wrong today, and how I fixed it
 
 Tamil retrieval did not reach the top 5, even after revising the Tamil query and comparing both embedding models. I kept Embedding 2 because it performed better overall and identified Tamil-to-English query translation as the next experiment.
+
+**Cosine similarity experiment:** Compared "fee for late payment" with "late payment fee" using FakeEmbedder. Cosine similarity = 0.8660. The phrases contain the same words in a different order, but their generated vectors were not identical.
