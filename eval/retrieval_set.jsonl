@@ -1,0 +1,10 @@
+﻿{"q":"What should a person do immediately after a UPI fraud, and what does the digital fraud advisory recommend?","expect":[{"doc":"Advisory%20on%20digital.pdf","page":2}]}
+{"q":"What does the RBI say about zero liability for unauthorised electronic banking transactions?","expect":[{"doc":"Id=11040","page":3}]}
+{"q":"What is the purpose of the National Cybercrime Reporting Portal, and what types of cybercrime can victims report?","expect":[{"doc":"cybercrime.gov.in/faq","page":1}]}
+{"q":"A customer reports an unauthorised electronic banking transaction to the bank. How does the RBI circular determine customer liability based on reporting time?","expect":[{"doc":"Id=11040","page":2},{"doc":"Id=11040","page":3}]}
+{"q":"What is the correct process for escalating an unresolved bank complaint to the RBI Ombudsman, and where can a cybercrime complaint be reported?","expect":[{"doc":"prid=62052","page":18},{"doc":"cybercrime.gov.in/faq","page":1}]}
+{"q":"Has the scammer's account been frozen yet?","expect":[]}
+{"q":"How does the time taken to notify the bank affect the customer's liability for an unauthorised electronic transaction?","expect":[{"doc":"Id=11040","page":2},{"doc":"Id=11040","page":3}]}
+{"q":"Which common online scams are described in the CERT-In advisory on preventing online scams?","expect":[{"doc":"CIAD-2024-0050"}]}
+{"q":"What information and evidence does the National Cybercrime Reporting Portal FAQ ask complainants to provide?","expect":[{"doc":"cybercrime.gov.in/faq","page":2}]}
+{"q":"What must a customer do before approaching the RBI Ombudsman, and what documents should be kept ready?","expect":[{"doc":"prid=62052","page":18},{"doc":"prid=62052","page":19}]}

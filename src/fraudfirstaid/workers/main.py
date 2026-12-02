@@ -13,6 +13,7 @@ from fraudfirstaid.config import Settings, get_settings
 from fraudfirstaid.db.ingest_jobs import IngestRepository
 from fraudfirstaid.db.llm_calls import make_recorder
 from fraudfirstaid.db.session import make_engine, make_sessionmaker
+from fraudfirstaid.ingest.embed import TokenPace, build_embedder
 from fraudfirstaid.ingest.fetch import make_client
 from fraudfirstaid.llm.doc_meta import DocMeta
 from fraudfirstaid.llm.gateway import build_gateway
@@ -35,6 +36,10 @@ async def startup(ctx: dict) -> None:
     ctx["gateway"] = build_gateway(settings, make_recorder(ctx["sessionmaker"]))
     ctx["http"] = make_client(2)
     ctx["pace"] = Pace(settings.ingest_rpm)
+    ctx["embedder"] = build_embedder(settings)  # None without a key
+    ctx["embed_pace"] = TokenPace(settings.embed_tpm)
+    if ctx["embedder"] is None:
+        logger.warning("no embedding key: documents are chunked, not embedded")
     ctx["extract"] = None
     if ctx["gateway"].providers:
         try:
@@ -57,6 +62,8 @@ async def startup(ctx: dict) -> None:
 
 async def shutdown(ctx: dict) -> None:
     await ctx["http"].aclose()
+    if hasattr(ctx.get("embedder"), "aclose"):
+        await ctx["embedder"].aclose()
     await ctx["engine"].dispose()
 
 
