@@ -1063,3 +1063,45 @@ Spot checks (5 per strategy, seed 11).
 ### One thing that went wrong today, and how I fixed it
 
 Windows console encoding caused a UnicodeEncodeError during spot checks. I reran the command successfully. The Answer key page was unavailable because it was not in the current corpus.
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---|---|---|---|---|---|---|
+| gemini-embedding-001 @ 768 | 78% | 0.70 | 502 | 1.5 | 153 | 0.77 | 0.64 |
+| gemini-embedding-2 @ 768 | 100% | 0.75 | 502 | 1.5 | 175 | 0.81 | 0.69 |
+| gemini-embedding-001 @ 256 | 78% | 0.74 | 502 | 0.5 | 138 | 0.82 | 0.71 |
+
+Rank of the first right chunk for every question (- = not in the top 20):
+
+| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 | gemini-embedding-001 @ 256 |
+|---|---|---|---|---|
+| 1 | What should a person do immediately after a UPI fraud, and what does t | 9 | 5 | - |
+| 2 | What does the RBI say about zero liability for unauthorised electronic | 6 | 4 | 6 |
+| 3 | What is the purpose of the National Cybercrime Reporting Portal, and w | 1 | 1 | 1 |
+| 4 | A customer reports an unauthorised electronic banking transaction to t | 1 | 1 | 1 |
+| 5 | What is the correct process for escalating an unresolved bank complain | 2 | 3 | 2 |
+| 6 | How does the time taken to notify the bank affect the customer's liabi | 2 | 1 | 1 |
+| 7 | Which common online scams are described in the CERT-In advisory on pre | 1 | 1 | 1 |
+| 8 | What information and evidence does the National Cybercrime Reporting P | 1 | 1 | 1 |
+| 9 | What must a customer do before approaching the RBI Ombudsman, and what | 1 | 1 | 1 |
+<!-- embeddings:end -->
+
+
+### D12 · Embeddings
+
+- First full run: ___ chunk texts, ___ requests, ___ min. Second run: embedded=___ requests=___ (the cache hit)
+- I chose ______ at ___ numbers because ___ (hit@5 ___ against ___ ).
+- A question both models got wrong: "___". Why (the chunk, the question, or the model?):
+- Best score of my unanswerable question 6: ___ . Lowest best score of an answerable one: ___
+
+### One thing that went wrong today, and how I fixed it
+
+**Model decision:** Selected `gemini-embedding-2` with 768 dimensions. It achieved 100% Hit@5 and 0.75 MRR, outperforming `gemini-embedding-001 @ 768` (78%, 0.70) and `gemini-embedding-001 @ 256` (78%, 0.74). The additional latency (175 ms per question) is acceptable for the improved retrieval accuracy.
+
+**Unanswerable question Q6:** Maximum similarity score was 0.691 for the selected model.
+
+**Lowest best score among answerable questions:** 0.763 (Q1) for the selected model.
+
+**Issue encountered:** Gemini returned HTTP 429 quota errors during the 256-dimensional embedding run. Previously completed embeddings were cached, and rerunning after quota became available completed the comparison.
